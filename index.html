@@ -1,0 +1,141 @@
+<!doctype html> 
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<title>圣诞祝福盲盒 · 一份只为你打开的心意</title>
+<style>
+:root{--pine:#10251d;--pine2:#19382b;--gold:#e7c77b;--cream:#fff7e8;--muted:#c9d5c9;--red:#a94343}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 50% 0%,#315542 0,#172f25 42%,#0b1914 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#f7df9a 1px,transparent 1px);background-size:37px 37px}
+.wrap{width:min(920px,92vw);margin:0 auto;padding:30px 0 56px;position:relative}
+header{text-align:center;margin-bottom:22px}.eyebrow{letter-spacing:.28em;color:var(--gold);font-size:11px;text-transform:uppercase}
+h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(32px,6vw,54px);font-weight:500;margin:12px 0 8px}.sub{color:var(--muted);font-size:14px}
+.tree{font-size:clamp(78px,15vw,130px);text-align:center;line-height:1.1;filter:drop-shadow(0 12px 18px #0008);margin:10px 0 18px;position:relative}
+.light{display:inline-block;animation:twinkle 1.8s infinite alternate}.light:nth-child(2n){animation-delay:.6s}
+@keyframes twinkle{from{filter:brightness(.8)}to{filter:brightness(1.5) drop-shadow(0 0 12px #f7d77c)}}
+.panel{background:linear-gradient(145deg,#fdf5e6,#f4e6cc);color:#26372d;border:1px solid #e8d39d;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 22px 70px #0005;max-width:650px;margin:0 auto}
+.panel h2{font-family:Georgia,"Songti SC",serif;font-size:25px;font-weight:500;text-align:center;margin:0 0 8px;color:#244332}
+.panel .hint{text-align:center;color:#647466;font-size:13px;margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:650;margin:15px 0 7px;color:#344b3b}
+input,textarea,select{width:100%;border:1px solid #d7c9ad;background:#fffdf8;color:#26372d;border-radius:11px;padding:12px 13px;font:inherit;outline:none}
+textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:#a98a4d;box-shadow:0 0 0 3px #d9c18a55}
+.templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tpl{border:1px solid #d9c9a8;background:#fffaf0;color:#455646;border-radius:10px;padding:10px;text-align:left;font-size:13px;cursor:pointer;transition:.2s}
+.tpl:hover,.tpl.active{border-color:#a27b37;background:#f8edcf;box-shadow:inset 0 0 0 1px #a27b37}
+button{font:inherit;cursor:pointer}.primary{width:100%;margin-top:22px;border:0;border-radius:12px;padding:14px;background:linear-gradient(110deg,#9c3437,#bd5549);color:white;font-weight:700;box-shadow:0 8px 20px #7c272744}.primary:hover{filter:brightness(1.08)}
+.secondary{border:1px solid #bca879;background:#fffaf0;color:#455646;border-radius:10px;padding:11px 14px}
+.note{font-size:12px;color:#758174;line-height:1.65;margin-top:14px}
+.hidden{display:none!important}.success{text-align:center}.seal{font-size:48px;margin:5px}.linkbox{display:flex;gap:8px;margin-top:14px}.linkbox input{min-width:0;font-size:12px}.linkbox button{white-space:nowrap}
+.giftmsg{white-space:pre-wrap;line-height:1.9;font-family:Georgia,"Songti SC",serif;font-size:20px;text-align:center;padding:20px 8px;color:#344b3b}
+.from{margin-top:20px;text-align:right;color:#8a6a38;font-size:14px}.recipient{color:#8a6a38;text-align:center;font-size:14px}
+.foot{text-align:center;color:#aebcaf;font-size:12px;margin-top:25px;line-height:1.8}
+.error{background:#f8dfd8;color:#853c31;border-radius:10px;padding:12px;font-size:13px;margin-top:12px}
+@media(max-width:520px){.templates{grid-template-columns:1fr}.linkbox{flex-direction:column}.linkbox button{width:100%}.panel{border-radius:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
+ <h1>圣诞祝福盲盒</h1>
+ <div class="sub">把温暖藏进一颗星星里，留给那个特别的你</div>
+</header>
+<div class="tree" aria-label="圣诞树"><span class="light">✨</span>🎄<span class="light">✨</span></div>
+
+<section class="panel" id="compose">
+ <h2>写下一份专属祝福</h2>
+ <p class="hint">选一句喜欢的话，也可以写下自己的心意</p>
+ <label>送给谁？（选填）</label>
+ <input id="to" maxlength="30" placeholder="例如：亲爱的朋友">
+ <label>选择一份祝福</label>
+ <div class="templates" id="templates">
+  <button class="tpl" type="button">愿你的每一天都有小确幸，平安喜乐，万事胜意。</button>
+  <button class="tpl" type="button">愿这个冬天有人为你点灯，往后的日子温暖又闪亮。</button>
+  <button class="tpl" type="button">新的一年，愿你所念皆如愿，所行皆坦途。</button>
+  <button class="tpl" type="button">愿快乐常伴左右，烦恼随雪花融化，圣诞快乐！</button>
+  <button class="tpl" type="button">愿你被世界温柔以待，也永远有勇气奔向热爱。</button>
+  <button class="tpl" type="button">愿健康、好运和惊喜，都在未来的日子里如约而至。</button>
+ </div>
+ <label for="message">祝福内容</label>
+ <textarea id="message" maxlength="500" placeholder="选择上方祝福语后可在这里继续编辑……"></textarea>
+ <label for="from">署名（选填）</label>
+ <input id="from" maxlength="30" placeholder="一位惦记你的人">
+ <button class="primary" id="seal">🔒 封存祝福，生成专属链接</button>
+ <div class="note">提交后，本页面不会再展示你写下的祝福内容。祝福会加密放入专属链接中；请把链接私下发给收件人。拿到链接的人都可以打开，请勿公开转发。</div>
+ <div id="composeError" class="error hidden"></div>
+</section>
+
+<section class="panel hidden success" id="sealed">
+ <div class="seal">🎁</div><h2>祝福已封存！</h2>
+ <p class="hint">这份心意已经装进专属圣诞礼物。复制下面的链接，私下发送给收件人吧。</p>
+ <div class="linkbox"><input id="shareUrl" readonly aria-label="专属祝福链接"><button class="secondary" id="copy">复制链接</button></div>
+ <button class="primary" id="share">发送给朋友</button>
+ <p class="note">出于隐私保护，当前页面不会提供祝福预览，也不会保存祝福内容。请妥善保管链接。</p>
+</section>
+
+<section class="panel hidden success" id="openGift">
+ <div class="seal">🎄</div><div class="eyebrow" style="color:#9b7a3f">A GIFT FOR YOU</div>
+ <h2 id="giftTitle">有人为你准备了一份祝福</h2>
+ <p class="recipient" id="giftTo"></p>
+ <div class="giftmsg" id="giftMessage"></div>
+ <div class="from" id="giftFrom"></div>
+ <p class="hint" style="margin:24px 0 0">愿这份心意，陪你度过温暖的圣诞节。</p>
+</section>
+<div class="foot">Merry Christmas · 愿爱与祝福悄悄抵达</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.hash.slice(1));
+function b64u(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);return Uint8Array.from(bin,c=>c.charCodeAt(0))}
+document.querySelectorAll('.tpl').forEach(btn=>btn.addEventListener('click',()=>{
+ $('message').value=btn.textContent;
+ document.querySelectorAll('.tpl').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+}));
+async function showGift(){
+ try{
+  const raw=params.get('gift');if(!raw)return false;
+  const obj=JSON.parse(new TextDecoder().decode(unb64u(raw)));
+  const keyBytes=unb64u(params.get('key')||'');
+  const key=await crypto.subtle.importKey('raw',keyBytes,{name:'AES-GCM'},false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64u(obj.iv)},key,unb64u(obj.data));
+  const gift=JSON.parse(new TextDecoder().decode(plain));
+  $('compose').classList.add('hidden');$('openGift').classList.remove('hidden');
+  $('giftTitle').textContent=gift.to?`送给 ${gift.to} 的圣诞祝福`:'有人为你准备了一份祝福';
+  $('giftTo').textContent=gift.to?'这份礼物，只属于你':'请收下这份专属心意';
+  $('giftMessage').textContent=gift.message;
+  $('giftFrom').textContent=gift.from?`—— ${gift.from}`:'—— 一位惦记你的人';
+  return true;
+ }catch(e){$('compose').classList.add('hidden');$('openGift').classList.remove('hidden');$('giftTitle').textContent='这份礼物暂时打不开';$('giftMessage').textContent='链接可能不完整或已损坏，请联系发送者重新发送。';return true}
+}
+async function sealGift(){
+ const message=$('message').value.trim();if(!message){$('composeError').textContent='请先选择一条祝福语，或写下自己的祝福。';$('composeError').classList.remove('hidden');return}
+ if(!window.crypto?.subtle){$('composeError').textContent='当前浏览器不支持安全加密。请使用最新版浏览器，并通过 HTTPS 网站打开页面。';$('composeError').classList.remove('hidden');return}
+ $('seal').disabled=true;$('seal').textContent='正在加密…';
+ try{
+  const keyBytes=crypto.getRandomValues(new Uint8Array(32));
+  const key=await crypto.subtle.importKey('raw',keyBytes,{name:'AES-GCM'},false,['encrypt']);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=new TextEncoder().encode(JSON.stringify({to:$('to').value.trim(),message,from:$('from').value.trim()}));
+  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);
+  const payload=b64u(new Uint8Array(encrypted));
+  const ivText=b64u(iv);
+  const keyText=b64u(keyBytes);
+  const gift=b64u(new TextEncoder().encode(JSON.stringify({iv:ivText,data:payload})));
+  const url=location.href.split('#')[0]+'#gift='+encodeURIComponent(gift)+'&key='+encodeURIComponent(keyText);
+  $('shareUrl').value=url;
+  // Clear the composing form and remove its contents from the visible page.
+  $('message').value='';$('to').value='';$('from').value='';
+  $('compose').classList.add('hidden');$('sealed').classList.remove('hidden');
+  history.replaceState(null,'',location.href.split('#')[0]+'#sealed');
+ }catch(e){$('composeError').textContent='加密失败，请确认页面通过 HTTPS 打开后重试。';$('composeError').classList.remove('hidden')}
+ finally{$('seal').disabled=false;$('seal').textContent='🔒 封存祝福，生成专属链接'}
+}
+$('seal').addEventListener('click',sealGift);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);$('copy').textContent='已复制 ✓'}catch(e){$('shareUrl').select();document.execCommand('copy');$('copy').textContent='已复制 ✓'}});
+$('share').addEventListener('click',async()=>{const url=$('shareUrl').value;if(navigator.share){try{await navigator.share({title:'一份圣诞祝福送给你',text:'打开这份专属圣诞祝福 🎄',url})}catch(e){}}else{$('shareUrl').select();document.execCommand('copy');$('share').textContent='链接已复制，请发送给朋友'}});
+showGift();
+</script>
+</body></html>
